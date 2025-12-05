@@ -1,0 +1,60 @@
+# CodeIgniter 4
+/writable/*
+!/writable/.gitkeep
+!/writable/cache/.gitkeep
+!/writable/logs/.gitkeep
+!/writable/session/.gitkeep
+!/writable/uploads/.gitkeep
+!/writable/debugbar/.gitkeep
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Sensitive config files with credentials
+/app/Config/Storage.php
+
+# Composer
+/vendor/
+composer.phar
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+pcloud_debug.log
+
+# Temporary files
+cookies*.txt
+*.tmp
+*.temp
+
+# Uploads (user-generated content)
+/public/uploads/*
+!/public/uploads/.gitkeep
+/uploads/*
+!/uploads/.gitkeep
+
+# Database
+*.sql
+*.db
+*.sqlite
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Test files
+simple_pcloud_test.php

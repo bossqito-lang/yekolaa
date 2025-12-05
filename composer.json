@@ -1,0 +1,50 @@
+{
+    "name": "yekolaa/learning-platform",
+    "type": "project",
+    "description": "Udemy-like learning platform with dual storage (MinIO + meha.io)",
+    "keywords": ["codeigniter4", "learning", "education", "video-platform"],
+    "homepage": "https://yekolaa.com",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Yekolaa Team",
+            "email": "admin@yekolaa.com"
+        }
+    ],
+    "require": {
+        "php": "^7.4 || ^8.0",
+        "codeigniter4/framework": "^4.4.0",
+        "aws/aws-sdk-php": "^3.0",
+        "stripe/stripe-php": "^10.0",
+        "guzzlehttp/guzzle": "^7.0",
+        "pcloud/pcloud-php-sdk": "^3.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.9",
+        "mikey179/vfsstream": "^1.6",
+        "phpunit/phpunit": "^9.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "post-update-cmd": [
+            "@composer dump-autoload"
+        ]
+    },
+    "support": {
+        "forum": "https://forum.codeigniter.com/",
+        "source": "https://github.com/codeigniter4/CodeIgniter4",
+        "slack": "https://codeigniterchat.slack.com"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

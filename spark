@@ -1,0 +1,70 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * This file is part of CodeIgniter 4 framework.
+ *
+ * (c) CodeIgniter Foundation <admin@codeigniter.com>
+ *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ */
+
+/*
+|--------------------------------------------------------------------------
+| CodeIgniter command-line tools
+|--------------------------------------------------------------------------
+| The main entry point into the CLI system and allows you to run
+| commands and perform maintenance on your application.
+|
+| Because CodeIgniter can handle CLI requests as just another web request
+| this class mainly acts as a passthru to the framework itself.
+|
+*/
+
+define('SPARKED', true);
+
+/*
+ *---------------------------------------------------------------
+ * BOOTSTRAP THE APPLICATION
+ *---------------------------------------------------------------
+ * This process sets up the path constants, loads and registers
+ * our autoloader, and loads our dependencies.
+ */
+
+// Refuse to run when called from php-cgi
+if (strpos(PHP_SAPI, 'cgi') === 0) {
+    exit("The cli tool is not supported when running php-cgi. It needs php-cli to function!\n\n");
+}
+
+// We want errors to be shown when setting up the test environment.
+error_reporting(-1);
+ini_set('display_errors', '1');
+
+// Load our paths config file
+// This is the line that might need to be changed, depending on your folder structure.
+require realpath(__DIR__) . '/app/Config/Paths.php';
+// ^^^ Change this line if you move your application folder
+
+$paths = new Config\Paths();
+
+// Ensure the current directory is pointing to the front controller's directory
+chdir(__DIR__);
+
+$bootstrap = rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstrap.php';
+$app       = require realpath($bootstrap);
+
+// Grab our Console
+$console = new CodeIgniter\CLI\Console($app);
+
+// We want errors to be shown when setting up the test environment.
+error_reporting(-1);
+ini_set('display_errors', '1');
+
+// Show basic information before we do anything else
+if (is_null($console->getURI())) {
+    $console->showHeader();
+}
+
+// fire off the command in the main framework.
+$console->run(); 
